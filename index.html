@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✈️ 机上代码寻宝</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ====== 欢迎页 ====== -->
+  <section id="screen-welcome" class="screen active">
+    <div class="welcome-content">
+      <div class="logo">✈️</div>
+      <h1>机上代码寻宝</h1>
+      <p class="subtitle">在万米高空展开一场代码解密之旅</p>
+      <div class="instructions">
+        <p>🛠️ <strong>玩法说明：</strong></p>
+        <p>每当你遇到难题，打开浏览器的<strong>「查看网页源代码」</strong>功能（右键 → 查看源代码），线索就藏在代码的字里行间！</p>
+        <p>📱 全程无需网络，适合飞行途中游玩</p>
+        <p>🔍 一共 <strong>3 关</strong>，全部解开即可获得宝藏</p>
+      </div>
+      <button class="btn-primary" onclick="startGame()">开始寻宝</button>
+    </div>
+  </section>
+
+  <!-- ====== 第一关：HTML 隐写 ====== -->
+  <section id="screen-level1" class="screen hidden">
+    <div class="level-header">
+      <div class="step-indicator">
+        <span class="dot active">1</span>
+        <span class="dot">2</span>
+        <span class="dot">3</span>
+      </div>
+      <h2>第一关：HTML 隐写</h2>
+      <p class="level-hint">☁️ 天空中飘着几朵云，其中一朵藏着秘密。<br>试试<strong>查看网页源代码</strong>找到线索！</p>
+    </div>
+
+    <div class="sky-container" id="clouds-container">
+      <div class="cloud cloud-fluffy" data-id="fluffy"></div>
+      <div class="cloud cloud-secret" data-id="secret"></div>
+      <div class="cloud cloud-white" data-id="white"></div>
+      <div class="cloud cloud-dark" data-id="dark"></div>
+    </div>
+
+    <div class="feedback" id="feedback-1"></div>
+  </section>
+
+  <!-- ====== 第二关：CSS 隐写 ====== -->
+  <section id="screen-level2" class="screen hidden">
+    <div class="level-header">
+      <div class="step-indicator">
+        <span class="dot done">✔</span>
+        <span class="dot active">2</span>
+        <span class="dot">3</span>
+      </div>
+      <h2>第二关：CSS 隐写</h2>
+      <p class="level-hint">🎨 style.css 里藏着通往下一关的密码。<br>仔细找找 CSS 注释和属性值中的线索！</p>
+    </div>
+
+    <div class="cards-container">
+      <div class="card card-blue" data-card="blue">
+        <span class="card-icon">☀️</span>
+        <p class="card-label">蓝天</p>
+      </div>
+      <div class="card card-white" data-card="white">
+        <span class="card-icon">☁️</span>
+        <p class="card-label">白云</p>
+      </div>
+      <div class="card card-sun" data-card="sun">
+        <span class="card-icon">🌞</span>
+        <p class="card-label">阳光</p>
+      </div>
+      <div class="card card-wind" data-card="wind">
+        <span class="card-icon">🌿</span>
+        <p class="card-label">微风</p>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <p class="input-label">在 style.css 中找到密码并输入：</p>
+      <div class="input-group">
+        <input type="text" id="pass2" placeholder="输入密码..." maxlength="20">
+        <button class="btn-small" onclick="checkLevel2()">确认</button>
+      </div>
+    </div>
+    <div class="feedback" id="feedback-2"></div>
+  </section>
+
+  <!-- ====== 第三关：JS 隐写 ====== -->
+  <section id="screen-level3" class="screen hidden">
+    <div class="level-header">
+      <div class="step-indicator">
+        <span class="dot done">✔</span>
+        <span class="dot done">✔</span>
+        <span class="dot active">3</span>
+      </div>
+      <h2>第三关：JavaScript 隐写</h2>
+      <p class="level-hint">📜 script.js 中藏着最终密码。<br>有些变量看似随意，但它们的<strong>首字母</strong>连起来就是答案！</p>
+    </div>
+
+    <div class="code-preview">
+      <pre><code>const fortune = '✨ 宝藏';
+const light   = '☀️ 光芒';
+const youth   = '🌱 青春';</code></pre>
+    </div>
+
+    <div class="input-area">
+      <p class="input-label">输入提取出的密码：</p>
+      <div class="input-group">
+        <input type="text" id="pass3" placeholder="小写英文字母..." maxlength="10">
+        <button class="btn-small" onclick="checkLevel3()">确认</button>
+      </div>
+    </div>
+    <div class="feedback" id="feedback-3"></div>
+  </section>
+
+  <!-- ====== 宝藏页 ====== -->
+  <section id="screen-treasure" class="screen hidden">
+    <div class="treasure-content">
+      <div class="treasure-glow">💎</div>
+      <h1>🎉 恭喜你找到宝藏！</h1>
+      <div class="treasure-message">
+        <p>在代码的世界里，每一行都可能是通往新天地的钥匙。</p>
+        <p>保持好奇，保持探索——<br>你拥有的最强大的工具，就是你的<strong>观察力</strong>。</p>
+        <p class="quote">—— 致每一位云端探险家 ✨</p>
+      </div>
+      <div class="scenic-view">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80"
+             alt="高空风景"
+             loading="lazy"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="img-fallback" style="display:none;">🏔️<br>云端之上</div>
+      </div>
+      <button class="btn-primary" onclick="resetGame()">再来一次</button>
+    </div>
+    <div id="confetti-container"></div>
+  </section>
+
+  <!-- ====== 第一关 HTML 注释线索 ====== -->
+  <!--
+    ✈️ 第一关提示：
+    找到那朵特别的云——它的 class 属性里包含着 "secret" 这个单词。
+    点击它就能过关！祝你飞行愉快 ☁️
+  -->
+
+  <!-- ====== 页面底部 ====== -->
+  <div class="attribution">✈️ 机上代码寻宝 · 纯前端离线游戏</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
